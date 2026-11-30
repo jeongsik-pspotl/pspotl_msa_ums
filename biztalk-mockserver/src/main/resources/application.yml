@@ -4,6 +4,12 @@ server:
 spring:
   application:
     name: biztalk-mockserver
+  main:
+    banner-mode: off
+
+logging:
+  level:
+    com.biztalk.mockserver: debug
 
 management:
   endpoints:
