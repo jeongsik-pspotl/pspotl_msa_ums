@@ -21,7 +21,7 @@ public class MessageProcessor {
     }
 
     private void simulateExternalCall(BizTalkMessage message) {
-        log.info("Calling external API for channel: {}, messageId: {}", message.getChannelType(), message.getMessageId());
+        log.info("Calling external API for channel: {}, messageId: {}", message.getChannel(), message.getMessageId());
     }
 
     public void fallbackSend(BizTalkMessage message, Throwable t) {

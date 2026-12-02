@@ -30,9 +30,9 @@ public class MessageSendController {
 
         BizTalkMessage message = BizTalkMessage.builder()
                 .messageId(messageId)
-                .channelType(channelType)
+                .channel(channelType)
                 .content((String) payload.get("content"))
-                .receiver((String) payload.get("receiver"))
+                .receiverNum((String) payload.get("receiver"))
                 .templateCode((String) payload.get("templateCode"))
                 .build();
 
