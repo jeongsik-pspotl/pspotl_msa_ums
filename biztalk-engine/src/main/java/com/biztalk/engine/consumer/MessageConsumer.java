@@ -24,7 +24,7 @@ public class MessageConsumer {
             MessagingConstants.TOPIC_LMS
     }, groupId = "${spring.kafka.consumer.group-id}")
     public void consume(BizTalkMessage message) {
-        log.info("Consumed message: {} from channel: {}", message.getMessageId(), message.getChannelType());
+        log.info("Consumed message: {} from channel: {}", message.getMessageId(), message.getChannel());
 
         if (idempotencyService.isFirstRequest(message.getMessageId())) {
             try {

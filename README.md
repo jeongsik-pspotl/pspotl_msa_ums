@@ -32,16 +32,16 @@
 
 ## 3. WBS 진행 현황 (Work Breakdown Structure)
 
-> **기준일:** 2026년 11월 28일 (토)  
-> **현재 상태:** **3일차 진행 중 일시 중단** (Gemini 3 Flash 무료 티어 API 비율 제한 도달 및 `com.biztalk.*` 잔여 패키지 정리 단계)
+> **기준일:** 2026년 12월 23일 (목)  
+> **현재 상태:** **4일차 진행 중 일시 중단** (Gemini 3 Flash 무료 티어 API 비율 제한 도달)
 
-| 일차 | 구분 | 주요 작업 내용 | 상태 | 비고 / 산출물 |
-| :--- | :--- | :--- | :---: | :--- |
-| **1일차 (월)** | **환경 & 규칙 세팅** | • GitHub 저장소 초기화 및 Gradle 멀티 모듈 구조 정의<br>• macOS + JetBrains + Gemini API 에이전트 연동<br>• `AGENT_GUIDE.md` 작성 및 초기 커밋 | **완료** | `AGENT_GUIDE.md` 기준선 수립 |
-| **2일차 (화)** | **모듈 골격 & 빌드 정비** | • 6개 모듈 기본 설정(`build.gradle`, `application.yml`, 메인 클래스) 구성<br>• `java-library` / `api()` 의존성 및 `biztalk-engine` 빌드 이슈 해결<br>• `.gitignore` 반영 및 2일차 기준점 커밋 | **완료** | 6개 모듈 컴파일 통과 및 커밋 완료 |
-| **3일차 (수)** | **핵심 도메인 & MQ 구현** | • `org.example.pspotl.*` 등 잔여 비표준 패키지 정리 (`com.biztalk.*` 통일)<br>• `biztalk-mockserver` 채널별 발송 응답 시뮬레이션 구현<br>• `biztalk-core` / `biztalk-api` 메시지 발행 구현<br>• `biztalk-engine` Consumer, Redis 멱등성(`SETNX`/TTL), Resilience4j 적용 | **진행 중 (중단)** | API 한도(`RPM 6/5`, `RPD 23/20`) 초과로 대기 중 |
-| **4일차 (목)** | **재시도 · 웹훅 · 비교** | • `biztalk-retry` 지연 재발행 / DLT 격리 파이프라인 구현<br>• `biztalk-webhook` 발송 결과 콜백 처리 구현<br>• Kafka vs RabbitMQ 동작 및 처리 특성 비교 정리 | **예정** | 3일차 커밋 이후 순차 진행 |
-| **5일차 (금)** | **인프라 · 검증 · 마무리** | • Docker Compose 및 Minikube 매니페스트 정비<br>• Prometheus / Grafana 메트릭 연동 및 부하·장애 시나리오 점검<br>• 최종 문서화 및 코드 정리 | **예정** | 최종 검증 및 문서 완결 |
+| 일차 | 구분 | 주요 작업 내용 |           상태           | 비고 / 산출물 |
+| :--- | :--- | :--- |:----------------------:| :--- |
+| **1일차 (월)** | **환경 & 규칙 세팅** | • GitHub 저장소 초기화 및 Gradle 멀티 모듈 구조 정의<br>• macOS + JetBrains + Gemini API 에이전트 연동<br>• `AGENT_GUIDE.md` 작성 및 초기 커밋 |         **완료**         | `AGENT_GUIDE.md` 기준선 수립 |
+| **2일차 (화)** | **모듈 골격 & 빌드 정비** | • 6개 모듈 기본 설정(`build.gradle`, `application.yml`, 메인 클래스) 구성<br>• `java-library` / `api()` 의존성 및 `biztalk-engine` 빌드 이슈 해결<br>• `.gitignore` 반영 및 2일차 기준점 커밋 |         **완료**         | 6개 모듈 컴파일 통과 및 커밋 완료 |
+| **3일차 (수)** | **핵심 도메인 & MQ 구현** | • `org.example.pspotl.*` 등 잔여 비표준 패키지 정리 (`com.biztalk.*` 통일)<br>• `biztalk-mockserver` 채널별 발송 응답 시뮬레이션 구현<br>• `biztalk-core` / `biztalk-api` 메시지 발행 구현<br>• `biztalk-engine` Consumer, Redis 멱등성(`SETNX`/TTL), Resilience4j 적용 |         **완료**         | API 한도(`RPM 6/5`, `RPD 23/20`) 초과로 대기 중 |
+| **4일차 (목)** | **재시도 · 웹훅 · 비교** | • `biztalk-retry` 지연 재발행 / DLT 격리 파이프라인 구현<br>• `biztalk-webhook` 발송 결과 콜백 처리 구현<br>• Kafka vs RabbitMQ 동작 및 처리 특성 비교 정리 | **진행중 (토큰 초과로 인한 중단)** | 3일차 커밋 이후 순차 진행 |
+| **5일차 (금)** | **인프라 · 검증 · 마무리** | • Docker Compose 및 Minikube 매니페스트 정비<br>• Prometheus / Grafana 메트릭 연동 및 부하·장애 시나리오 점검<br>• 최종 문서화 및 코드 정리 |         **예정**         | 최종 검증 및 문서 완결 |
 
 ---
 

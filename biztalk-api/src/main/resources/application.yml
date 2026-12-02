@@ -1,6 +1,9 @@
 server:
   port: 8080
 
+biztalk:
+  broker-type: KAFKA # KAFKA or RABBITMQ
+
 spring:
   application:
     name: biztalk-api

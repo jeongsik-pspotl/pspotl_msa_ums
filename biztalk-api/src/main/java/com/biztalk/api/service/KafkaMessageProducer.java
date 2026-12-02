@@ -16,7 +16,7 @@ public class KafkaMessageProducer implements MessageProducer {
 
     @Override
     public void send(BizTalkMessage message) {
-        String topic = determineTopic(message.getChannelType().name());
+        String topic = determineTopic(message.getChannel().name());
         log.info("Publishing message to Kafka topic: {}, MessageId: {}", topic, message.getMessageId());
         
         kafkaTemplate.send(topic, message.getMessageId(), message);
