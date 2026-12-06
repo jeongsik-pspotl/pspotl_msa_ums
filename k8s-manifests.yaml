@@ -385,7 +385,125 @@ spec:
     - port: 8081
       targetPort: 8081
 ---
-# 6. Prometheus
+# 6. Biztalk Webhook
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: biztalk-webhook
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: biztalk-webhook
+  template:
+    metadata:
+      labels:
+        app: biztalk-webhook
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: "/actuator/prometheus"
+        prometheus.io/port: "8082"
+    spec:
+      containers:
+        - name: biztalk-webhook
+          image: biztalk-webhook:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8082
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          env:
+            - name: SPRING_RABBITMQ_HOST
+              value: "rabbitmq"
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8082
+            initialDelaySeconds: 15
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8082
+            initialDelaySeconds: 20
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: biztalk-webhook
+spec:
+  selector:
+    app: biztalk-webhook
+  ports:
+    - port: 8082
+      targetPort: 8082
+---
+# 7. Biztalk Retry
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: biztalk-retry
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: biztalk-retry
+  template:
+    metadata:
+      labels:
+        app: biztalk-retry
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: "/actuator/prometheus"
+        prometheus.io/port: "8083"
+    spec:
+      containers:
+        - name: biztalk-retry
+          image: biztalk-retry:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8083
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          env:
+            - name: SPRING_RABBITMQ_HOST
+              value: "rabbitmq"
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8083
+            initialDelaySeconds: 15
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8083
+            initialDelaySeconds: 20
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: biztalk-retry
+spec:
+  selector:
+    app: biztalk-retry
+  ports:
+    - port: 8083
+      targetPort: 8083
+---
+# 8. Prometheus
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -435,7 +553,7 @@ spec:
       targetPort: 9090
       nodePort: 30090
 ---
-# 7. Grafana
+# 9. Grafana
 apiVersion: apps/v1
 kind: Deployment
 metadata:
