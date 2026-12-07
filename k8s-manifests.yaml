@@ -150,7 +150,84 @@ spec:
       port: 15692
       targetPort: 15692
 ---
-# 2. Redis
+# 2. Kafka & Zookeeper
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: zookeeper
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: zookeeper
+  template:
+    metadata:
+      labels:
+        app: zookeeper
+    spec:
+      containers:
+        - name: zookeeper
+          image: confluentinc/cp-zookeeper:7.5.0
+          ports:
+            - containerPort: 2181
+          env:
+            - name: ZOOKEEPER_CLIENT_PORT
+              value: "2181"
+            - name: ZOOKEEPER_TICK_TIME
+              value: "2000"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: zookeeper
+spec:
+  selector:
+    app: zookeeper
+  ports:
+    - port: 2181
+      targetPort: 2181
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kafka
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kafka
+  template:
+    metadata:
+      labels:
+        app: kafka
+    spec:
+      containers:
+        - name: kafka
+          image: confluentinc/cp-kafka:7.5.0
+          ports:
+            - containerPort: 9092
+          env:
+            - name: KAFKA_BROKER_ID
+              value: "1"
+            - name: KAFKA_ZOOKEEPER_CONNECT
+              value: "zookeeper:2181"
+            - name: KAFKA_ADVERTISED_LISTENERS
+              value: "PLAINTEXT://kafka:9092"
+            - name: KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR
+              value: "1"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kafka
+spec:
+  selector:
+    app: kafka
+  ports:
+    - port: 9092
+      targetPort: 9092
+---
+# 3. Redis
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -200,7 +277,7 @@ spec:
     - port: 6379
       targetPort: 6379
 ---
-# 3. Biztalk Mockserver
+# 4. Biztalk Mockserver
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -259,7 +336,7 @@ spec:
     - port: 8085
       targetPort: 8085
 ---
-# 4. Biztalk API
+# 7. Biztalk API
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -292,6 +369,8 @@ spec:
               cpu: "1000m"
               memory: "1Gi"
           env:
+            - name: SPRING_KAFKA_BOOTSTRAP_SERVERS
+              value: "kafka:9092"
             - name: SPRING_RABBITMQ_HOST
               value: "rabbitmq"
             - name: SPRING_REDIS_HOST
@@ -322,7 +401,7 @@ spec:
       targetPort: 8080
       nodePort: 30080
 ---
-# 5. Biztalk Engine
+# 8. Biztalk Engine
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -355,6 +434,8 @@ spec:
               cpu: "800m"
               memory: "1Gi"
           env:
+            - name: SPRING_KAFKA_BOOTSTRAP_SERVERS
+              value: "kafka:9092"
             - name: SPRING_RABBITMQ_HOST
               value: "rabbitmq"
             - name: SPRING_REDIS_HOST
@@ -385,7 +466,7 @@ spec:
     - port: 8081
       targetPort: 8081
 ---
-# 6. Biztalk Webhook
+# 9. Biztalk Webhook
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -418,6 +499,8 @@ spec:
               cpu: "500m"
               memory: "512Mi"
           env:
+            - name: SPRING_KAFKA_BOOTSTRAP_SERVERS
+              value: "kafka:9092"
             - name: SPRING_RABBITMQ_HOST
               value: "rabbitmq"
           readinessProbe:
@@ -444,7 +527,7 @@ spec:
     - port: 8082
       targetPort: 8082
 ---
-# 7. Biztalk Retry
+# 10. Biztalk Retry
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -477,6 +560,8 @@ spec:
               cpu: "500m"
               memory: "512Mi"
           env:
+            - name: SPRING_KAFKA_BOOTSTRAP_SERVERS
+              value: "kafka:9092"
             - name: SPRING_RABBITMQ_HOST
               value: "rabbitmq"
           readinessProbe:
@@ -503,7 +588,7 @@ spec:
     - port: 8083
       targetPort: 8083
 ---
-# 8. Prometheus
+# 11. Prometheus
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -553,7 +638,7 @@ spec:
       targetPort: 9090
       nodePort: 30090
 ---
-# 9. Grafana
+# 12. Grafana
 apiVersion: apps/v1
 kind: Deployment
 metadata:
